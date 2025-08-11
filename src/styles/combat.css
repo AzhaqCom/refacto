@@ -1,0 +1,150 @@
+.combat-grid {
+  display: grid;
+  grid-template-columns: repeat(8, var(--grid-size));
+  grid-template-rows: repeat(6, var(--grid-size));
+  gap: 2px;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 10px;
+  border-radius: var(--border-radius);
+}
+
+.grid-square {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.grid-square:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.grid-square.highlighted {
+  background-color: rgba(74, 144, 226, 0.3);
+}
+
+.grid-square.occupied {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.turn-order {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.turn-list {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.turn-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius);
+    min-width: 120px;
+}
+
+.turn-item.active {
+    background-color: var(--primary-color);
+}
+
+.turn-item .initiative {
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+.turn-item.player {
+    border-left: 3px solid #4a90e2;
+}
+
+.turn-item.companion {
+    border-left: 3px solid #2ecc71;
+}
+
+.turn-item.enemy {
+    border-left: 3px solid #e74c3c;
+}
+
+.turn-item .status.defeated {
+    color: #e74c3c;
+    font-style: italic;
+}
+.entity-token {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--token-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+    position: relative;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.entity-token.defeated {
+    opacity: 0.6;
+}
+
+.entity-token .token-initials {
+    font-size: 0.9rem;
+}
+
+.entity-token .defeated-marker {
+    position: absolute;
+    font-size: 2rem;
+    color: #c0392b;
+}
+
+.entity-token:hover {
+    transform: scale(1.1);
+}
+.game-container {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 1rem;
+    height: 100vh;
+    padding: 1rem;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.scene-container {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+}
+
+.combat-log {
+    height: 200px;
+    overflow-y: auto;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.character-sheet,
+.inventory {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+}
